@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfection AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="brand-name">PERFECTION</span>
+        <span class="brand-ai">AI</span>
+      </div>
+
+      <button class="new-chat" id="newChat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New conversation</span>
+        <kbd id="newChatShortcut">Ctrl K</kbd>
+      </button>
+
+      <nav class="chat-nav" aria-label="Chat history">
+        <div class="nav-label"><span>Recent</span></div>
+        <div id="chatList"></div>
+      </nav>
+
+      <nav class="explore-nav" aria-label="Explore">
+        <div class="nav-label"><span>Explore</span></div>
+        <button class="chat-item" id="gamesTab">
+          <span class="explore-icon">✦</span>
+          <span class="chat-title">Relaxing games</span>
+          <span class="chat-time">New</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="footer-button" id="settingsButton">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.04 1.56V19.6h-2v-.08a1.7 1.7 0 0 0-1.04-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.4 15a1.7 1.7 0 0 0-1.56-1.04H7.76v-2h.08A1.7 1.7 0 0 0 9.4 10.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.42 7.54l.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 13.4 6.38V6.3h2v.08a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 20.96 12h.08v2h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="profile" id="profileButton" aria-label="Open local AI settings">
+          <div class="avatar">P</div>
+          <div class="profile-copy">
+            <strong>Local AI</strong>
+            <span>On this computer</span>
+          </div>
+          <span class="profile-more" aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="model-selector">
+          <span class="model-icon">P</span>
+          <div>
+            <strong>Perfection AI</strong>
+            <span id="modelStatus" aria-live="polite">Checking local AI…</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="shareConversation" aria-label="Share conversation">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="orb">
+            <div class="orb-core"></div>
+            <div class="orb-ring ring-one"></div>
+            <div class="orb-ring ring-two"></div>
+          </div>
+          <p class="eyebrow">PERFECTION AI</p>
+          <h1>Ask me <span>anything.</span></h1>
+          <p class="welcome-copy">Ask a question, explore an idea, or get help with a task.</p>
+        </div>
+
+        <div class="suggestions" id="suggestions">
+          <button class="suggestion" data-prompt="Design a bold brand identity for a future-focused technology company">
+            <span class="suggestion-icon purple">
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3Z"/></svg>
+            </span>
+            <span>
+              <strong>Create</strong>
+              <small>Brand identity concepts</small>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          </button>
+          <button class="suggestion" data-prompt="Write a strong growth strategy for a premium SaaS startup">
+            <span class="suggestion-icon cyan">
+              <svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>
+            </span>
+            <span>
+              <strong>Strategize</strong>
+              <small>Growth and positioning</small>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          </button>
+          <button class="suggestion" data-prompt="Build a modern React component for a futuristic dashboard">
+            <span class="suggestion-icon pink">
+              <svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-3-8-2 10"/></svg>
+            </span>
+            <span>
+              <strong>Develop</strong>
+              <small>Code and technical logic</small>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="game-view" id="gameView" hidden>
+        <div class="game-header">
+          <div>
+            <p class="eyebrow">PERFECTION PLAY</p>
+            <h2>Take a quiet breath.</h2>
+          </div>
+          <button class="icon-button" id="closeGames" aria-label="Close games">×</button>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card breathing-card">
+            <div class="game-card-top">
+              <span class="game-icon">◌</span>
+              <span class="game-status" id="breathStatus">Ready</span>
+            </div>
+            <h3>Breathing space</h3>
+            <p>Follow the soft rhythm and let the noise settle.</p>
+            <div class="breath-orb" id="breathOrb">
+              <span id="breathText">Begin</span>
+            </div>
+            <button class="game-button" id="breathButton">Start breathing</button>
+          </article>
+
+          <article class="game-card tiles-card">
+            <div class="game-card-top">
+              <span class="game-icon">✦</span>
+              <span class="game-status" id="tileStatus">Match the colors</span>
+            </div>
+            <h3>Color flow</h3>
+            <p>Turn every tile to the same calming hue.</p>
+            <div class="tile-grid" id="tileGrid" aria-label="Color flow game"></div>
+            <button class="game-button" id="shuffleTiles">Shuffle</button>
+          </article>
+        </div>
+      </section>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composer">
+          <textarea id="messageInput" rows="1" placeholder="Ask Perfection anything..." aria-label="Message"></textarea>
+          <div class="composer-actions">
+            <button type="button" class="mode-button">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Deep think</span>
+              <span class="toggle"></span>
+            </button>
+            <button type="submit" class="send-button" id="sendButton" aria-label="Send message">
+              <svg viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="disclaimer">Powered by a local AI model. Your chats stay on this computer.</p>
+      </div>
+    </main>
+  </div>
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form method="dialog" class="settings-content">
+      <button class="dialog-close" aria-label="Close setup">×</button>
+      <p class="eyebrow">LOCAL AI SETUP</p>
+      <h2>Connect your AI</h2>
+      <p class="setup-copy">Perfection uses Ollama to run an AI model on your computer. No API key or paid AI account is needed.</p>
+      <ol class="setup-steps">
+        <li>Install Ollama from <a href="https://ollama.com/download" target="_blank" rel="noreferrer">ollama.com/download</a>.</li>
+        <li>Open Terminal or PowerShell and download a model:</li>
+      </ol>
+      <code class="setup-command">ollama pull qwen3:1.7b</code>
+      <p class="setup-copy">The 1.7B model is the fastest option. Keep Ollama running, then start this app with <strong>start.bat</strong>. You can choose a larger installed model below for potentially stronger answers.</p>
+      <label class="model-label" for="modelSelect">Installed model</label>
+      <select id="modelSelect">
+        <option value="">Checking Ollama…</option>
+      </select>
+      <div class="setup-actions">
+        <span id="setupStatus" role="status">Checking connection…</span>
+        <button class="game-button" type="button" id="refreshModels">Check again</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="index.js"></script>
+</body>
+</html>
